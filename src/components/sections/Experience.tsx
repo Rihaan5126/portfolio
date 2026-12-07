@@ -24,9 +24,8 @@ export function Experience() {
             <div className="lg:sticky lg:top-28">
               <SectionHeader
                 id="experience-title"
-                eyebrow="EXPERIENCE & HIGHLIGHTS"
-                title="Beyond the code."
-                description="Building with other people, under time pressure, and where I'm studying."
+                title="Experience"
+                description="Roles, hackathons and where I'm studying."
               />
             </div>
           </div>
@@ -42,11 +41,11 @@ export function Experience() {
                 >
                   <span
                     aria-hidden="true"
-                    className="absolute top-1.5 -left-[7px] h-3.5 w-3.5 rounded-full border-2 border-[var(--background)] bg-[linear-gradient(135deg,var(--brand-from),var(--brand-to))] shadow-[0_0_0_4px_color-mix(in_srgb,var(--cyan)_16%,transparent)]"
+                    className="absolute top-1.5 -left-[7px] h-3.5 w-3.5 rounded-full border-2 border-[var(--background)] bg-[var(--cyan)]"
                   />
-                  <p className="text-muted flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs tracking-[0.12em] uppercase">
+                  <p className="text-muted flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
                     <span>{item.period}</span>
-                    <span className="bg-surface-raised/70 rounded-full border px-2.5 py-1 tracking-[0.08em] normal-case">
+                    <span className="bg-surface-raised/70 rounded-full border px-2.5 py-0.5 text-xs">
                       {kindLabels[item.kind]}
                     </span>
                   </p>

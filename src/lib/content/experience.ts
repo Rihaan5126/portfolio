@@ -51,7 +51,6 @@ export const experience: ExperienceItem[] = [
     org: "University of Birmingham",
     period: "Sep 2026 to present",
     kind: "education",
-    summary:
-      "Studying Computer Engineering, and building ambitious software alongside the course.",
+    summary: "First year of a Computer Engineering degree.",
   },
 ];

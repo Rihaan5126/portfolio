@@ -220,7 +220,6 @@ export const projects: Project[] = [
       "Chunk generation, lighting and meshing all scale well past the physical core count on the one machine I measured, with workers about 98 to 100% busy, so the job queue is not the bottleneck. The numbers are one laptop, one seed and one session, and the benchmark doc says what they do not show.",
     limitations: [
       "This is an early build. There is no hunger, tools, creatures or crafting yet.",
-      "It is an original engine, not an AAA engine and not a Minecraft replacement.",
       "Benchmarks are one laptop CPU, one seed and one session. Low worker-count speedups varied between runs and should not be quoted precisely.",
       "Some systems are verified by scripted runs rather than hand-testing. The roadmap says which.",
       "The repository is private for now, so there is no public source link. Screenshots are captured from the running game.",

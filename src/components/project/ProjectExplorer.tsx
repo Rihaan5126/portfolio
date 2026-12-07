@@ -54,7 +54,7 @@ export function ProjectExplorer({ cards }: { cards: ProjectCardData[] }) {
               onClick={() => setFilter(option)}
               className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition-colors ${
                 active
-                  ? "text-brand-ink border-transparent bg-[linear-gradient(110deg,var(--brand-from),var(--brand-to))]"
+                  ? "border-transparent bg-[var(--foreground)] text-[var(--background)]"
                   : "text-muted hover:border-cyan hover:text-foreground bg-surface/50"
               }`}
             >

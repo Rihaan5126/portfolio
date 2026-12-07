@@ -1,73 +1,119 @@
-import { heroDomains, profile, socialLinks } from "@/lib/data";
-import { HeroOrbit } from "@/components/art/HeroOrbit";
+import Image from "next/image";
+import { getProject, profile, socialLinks } from "@/lib/data";
 import { ButtonLink } from "@/components/ui/Button";
-import { DomainIcon } from "@/components/ui/Icons";
-import { cssVars } from "@/components/ui/reveal";
+import { BuildIntro } from "@/components/intro/BuildIntro";
 
 const linkedin = socialLinks.find((link) => link.icon === "linkedin");
+const abyss = getProject("abyss");
+const strata = getProject("strata");
 
+/**
+ * Elements marked `data-build` start as dashed wireframes on a first visit and
+ * are "built" by the agent cursors in BuildIntro. Without the intro (repeat
+ * visits, reduced motion, no JavaScript) they simply render as normal.
+ */
 export function Hero() {
   return (
     <section
       aria-labelledby="hero-title"
-      className="grain relative isolate overflow-hidden pt-32 pb-20 sm:pt-36 lg:pt-44 lg:pb-28"
+      className="relative pt-32 pb-16 sm:pt-36 lg:pt-40 lg:pb-24"
     >
-      <div aria-hidden="true" className="aurora aurora-drift absolute inset-0 -z-10" />
-      <div aria-hidden="true" className="grid-lines absolute inset-0 -z-10" />
-      <HeroOrbit className="pointer-events-none absolute top-20 right-0 -z-10 hidden w-[44rem] max-w-none xl:block 2xl:right-[max(0px,calc((100vw-1440px)/2))]" />
+      <div className="mx-auto grid w-full max-w-[1280px] gap-14 px-5 sm:px-8 lg:grid-cols-12 lg:gap-10 lg:px-10">
+        <div className="lg:col-span-6 lg:pt-6">
+          <p className="eyebrow" data-build="kicker" data-label="<p>">
+            {profile.heroKicker}
+          </p>
 
-      <div className="mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-10">
-        <div className="grid grid-cols-12">
-          <div className="col-span-12 lg:col-span-9">
-            <p className="eyebrow">{profile.heroEyebrow}</p>
-
-            <h1
-              id="hero-title"
-              className="mt-7 text-[clamp(2.9rem,8.2vw,6.4rem)] leading-[0.96] font-semibold tracking-[-0.045em] text-balance"
-            >
-              {profile.heroLead}{" "}
-              <span className="text-gradient">{profile.heroWords.join(" ")}</span>
-            </h1>
-
-            <p
-              className="hero-rise text-muted mt-8 max-w-2xl text-lg leading-relaxed sm:text-xl"
-              style={cssVars({ "--i": 1 })}
-            >
-              {profile.heroIntro}
-            </p>
-
-            <div
-              className="hero-rise mt-10 flex flex-wrap items-center gap-3"
-              style={cssVars({ "--i": 2 })}
-            >
-              <ButtonLink href="#work" variant="primary">
-                Explore my work
-              </ButtonLink>
-              <ButtonLink href="https://github.com/Rihaan5126" variant="secondary">
-                GitHub
-              </ButtonLink>
-              {linkedin && (
-                <ButtonLink href={linkedin.href} variant="secondary">
-                  LinkedIn
-                </ButtonLink>
-              )}
-            </div>
-
-            <ul
-              className="hero-rise mt-12 flex flex-wrap gap-2.5"
-              style={cssVars({ "--i": 3 })}
-              aria-label="Areas I work in"
-            >
-              {heroDomains.map((domain) => (
-                <li key={domain} className="pill px-3.5 py-2 text-[0.8rem]">
-                  <DomainIcon domain={domain} size={15} className="text-cyan" />
-                  {domain}
-                </li>
+          <h1
+            id="hero-title"
+            data-build="title"
+            data-label="<h1>"
+            className="mt-5 text-[clamp(2.8rem,7vw,5.25rem)] leading-[1] font-semibold tracking-[-0.045em]"
+          >
+            <span className="sr-only">{profile.heroTitle}</span>
+            <span aria-hidden="true">
+              {Array.from(profile.heroTitle).map((char, index) => (
+                <span key={index} data-ch="">
+                  {char}
+                </span>
               ))}
-            </ul>
+              <span data-caret="" />
+            </span>
+          </h1>
+
+          <p
+            data-build="intro"
+            data-label="<p>"
+            className="text-muted mt-7 max-w-xl text-lg leading-relaxed sm:text-xl"
+          >
+            {profile.heroIntro}
+          </p>
+
+          <div
+            data-build="actions"
+            data-label="<nav>"
+            className="mt-9 flex flex-wrap items-center gap-3"
+          >
+            <ButtonLink href="#work" variant="primary">
+              See my work
+            </ButtonLink>
+            <ButtonLink href="https://github.com/Rihaan5126" variant="secondary">
+              GitHub
+            </ButtonLink>
+            {linkedin && (
+              <ButtonLink href={linkedin.href} variant="secondary">
+                LinkedIn
+              </ButtonLink>
+            )}
+          </div>
+        </div>
+
+        <div className="relative lg:col-span-6">
+          <div className="relative pb-16 sm:pb-24 lg:pb-28">
+            {abyss && (
+              <figure
+                data-build="shot-a"
+                data-label="<img> abyss"
+                className="hero-shot relative ml-auto w-[92%] overflow-hidden rounded-2xl border bg-[var(--surface)] shadow-[var(--shadow)]"
+              >
+                <Image
+                  src={abyss.cover.src}
+                  alt={abyss.cover.alt}
+                  width={abyss.cover.width}
+                  height={abyss.cover.height}
+                  sizes="(min-width: 1280px) 560px, (min-width: 1024px) 45vw, 90vw"
+                  preload
+                  className="h-auto w-full"
+                />
+                <figcaption className="text-muted border-t px-4 py-2.5 text-xs">
+                  ABYSS Mission Control
+                </figcaption>
+              </figure>
+            )}
+            {strata && (
+              <figure
+                data-build="shot-b"
+                data-label="<img> strata"
+                className="hero-shot absolute bottom-0 left-0 w-[58%] overflow-hidden rounded-2xl border bg-[var(--surface)] shadow-[var(--shadow)]"
+              >
+                <Image
+                  src={strata.cover.src}
+                  alt={strata.cover.alt}
+                  width={strata.cover.width}
+                  height={strata.cover.height}
+                  sizes="(min-width: 1024px) 340px, 55vw"
+                  className="h-auto w-full"
+                />
+                <figcaption className="text-muted border-t px-4 py-2.5 text-xs">
+                  Strata, running in the engine
+                </figcaption>
+              </figure>
+            )}
           </div>
         </div>
       </div>
+
+      <BuildIntro />
     </section>
   );
 }

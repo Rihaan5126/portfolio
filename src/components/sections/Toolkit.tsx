@@ -64,9 +64,8 @@ export function Toolkit() {
       <div className="mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-10">
         <SectionHeader
           id="toolkit-title"
-          eyebrow="TECHNICAL TOOLKIT"
-          title="What I build with."
-          description="Grouped by what I actually reach for, with no proficiency bars. Tags mark team-built components and coursework-only languages so nothing is overstated."
+          title="Toolkit"
+          description="What I've used in the projects on this page."
         />
 
         <ul className="mt-12 grid gap-4 lg:grid-cols-6">

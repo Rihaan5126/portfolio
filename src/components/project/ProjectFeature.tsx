@@ -1,7 +1,6 @@
 import { categoryLabels } from "@/lib/data";
 import type { Project } from "@/lib/types";
 import { ButtonLink } from "@/components/ui/Button";
-import { GlowSurface } from "@/components/ui/GlowSurface";
 import { revealDelay } from "@/components/ui/reveal";
 import { ProjectMedia } from "./ProjectMedia";
 import { ProjectActions } from "./ProjectLinks";
@@ -24,7 +23,7 @@ export function ProjectFeature({ project, index }: ProjectFeatureProps) {
 
   return (
     <article className="reveal" style={revealDelay(60)} aria-labelledby={headingId}>
-      <GlowSurface className="gradient-border bg-surface/60 rounded-[2rem] shadow-[var(--shadow)]">
+      <div className="bg-surface/60 rounded-[2rem] border shadow-[var(--shadow)]">
         <div className="media-zoom-trigger grid overflow-hidden rounded-[2rem] lg:grid-cols-12 lg:grid-rows-[auto_1fr]">
           <div className={`lg:col-span-7 lg:row-start-1 ${mediaCol}`}>
             <ProjectMedia
@@ -38,10 +37,7 @@ export function ProjectFeature({ project, index }: ProjectFeatureProps) {
           <div
             className={`flex flex-col p-6 sm:p-9 lg:col-span-5 lg:row-span-2 lg:row-start-1 lg:p-11 ${textCol}`}
           >
-            <p className="eyebrow flex flex-wrap items-center gap-x-3 gap-y-1">
-              <span className="text-muted font-mono">
-                {String(index + 1).padStart(2, "0")}
-              </span>
+            <p className="eyebrow">
               {project.categories.map((category) => categoryLabels[category]).join(" / ")}
             </p>
 
@@ -61,9 +57,7 @@ export function ProjectFeature({ project, index }: ProjectFeatureProps) {
             <p className="text-muted mt-4 leading-relaxed">{project.summary}</p>
 
             <div className="mt-6">
-              <p className="text-muted font-mono text-xs tracking-[0.14em] uppercase">
-                My role
-              </p>
+              <p className="text-muted text-sm font-medium">My role</p>
               <p className="mt-1.5 text-[0.95rem] leading-snug">{project.role}</p>
               {project.team && (
                 <p className="text-muted mt-1.5 text-sm leading-snug">{project.team}</p>
@@ -82,8 +76,8 @@ export function ProjectFeature({ project, index }: ProjectFeatureProps) {
             className={`flex flex-col justify-center gap-5 border-t p-6 sm:px-9 lg:col-span-7 lg:row-start-2 lg:px-8 lg:py-6 ${mediaCol}`}
           >
             {project.keyMetric && (
-              <div className="flex items-center gap-4 border-l-2 border-[var(--cyan)] pl-4">
-                <span className="text-gradient text-3xl leading-none font-semibold tracking-[-0.03em] whitespace-nowrap">
+              <div className="flex items-center gap-4 border-l-2 border-[var(--border-strong)] pl-4">
+                <span className="text-cyan text-3xl leading-none font-semibold tracking-[-0.03em] whitespace-nowrap">
                   {project.keyMetric.value}
                 </span>
                 <span className="text-muted text-sm leading-snug">
@@ -100,7 +94,7 @@ export function ProjectFeature({ project, index }: ProjectFeatureProps) {
             </ul>
           </div>
         </div>
-      </GlowSurface>
+      </div>
     </article>
   );
 }

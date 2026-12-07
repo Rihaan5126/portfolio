@@ -8,15 +8,7 @@
 import type { Project, ProjectCategory } from "./types";
 import { projects as rawProjects } from "./content/projects";
 
-export {
-  profile,
-  socialLinks,
-  navLinks,
-  heroDomains,
-  howIWork,
-  themes,
-  nowItems,
-} from "./content/profile";
+export { profile, socialLinks, navLinks, nowItems } from "./content/profile";
 export { skillGroups } from "./content/skills";
 export { experience } from "./content/experience";
 

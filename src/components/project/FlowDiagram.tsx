@@ -24,7 +24,7 @@ export function FlowDiagram({ steps, label }: { steps: FlowStep[]; label: string
               aria-hidden="true"
               className={`absolute top-0 left-0 inline-flex h-10 w-10 items-center justify-center rounded-full border font-mono text-sm ${
                 last
-                  ? "text-brand-ink border-transparent bg-[linear-gradient(135deg,var(--brand-from),var(--brand-to))]"
+                  ? "border-transparent bg-[var(--foreground)] text-[var(--background)]"
                   : "bg-surface text-cyan"
               }`}
             >

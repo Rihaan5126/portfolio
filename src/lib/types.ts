@@ -5,11 +5,9 @@ export type Profile = {
   email: string;
   /** Short description used in metadata and structured data. */
   description: string;
-  heroEyebrow: string;
-  heroLead: string;
-  heroWords: string[];
+  heroKicker: string;
+  heroTitle: string;
   heroIntro: string;
-  aboutHeading: string;
   aboutBody: string[];
   contactHeading: string;
   contactBody: string;

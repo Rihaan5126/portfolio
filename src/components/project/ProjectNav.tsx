@@ -17,7 +17,7 @@ function NavCard({
         isNext ? "items-end text-right sm:col-start-2" : "items-start text-left"
       }`}
     >
-      <span className="text-muted inline-flex items-center gap-2 font-mono text-xs tracking-[0.14em] uppercase">
+      <span className="text-muted inline-flex items-center gap-2 text-sm">
         {!isNext && (
           <ArrowLeft
             size={14}

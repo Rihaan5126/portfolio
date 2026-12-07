@@ -72,9 +72,7 @@ export default async function ProjectPage(props: PageProps<"/projects/[slug]">) 
 
   return (
     <article>
-      <header className="grain relative isolate overflow-hidden pt-28 pb-12 sm:pt-32">
-        <div aria-hidden="true" className="aurora absolute inset-0 -z-10 opacity-80" />
-        <div aria-hidden="true" className="grid-lines absolute inset-0 -z-10" />
+      <header className="relative pt-28 pb-12 sm:pt-32">
         <div className="mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-10">
           <Link
             href="/#projects"
@@ -100,9 +98,7 @@ export default async function ProjectPage(props: PageProps<"/projects/[slug]">) 
           <dl className="mt-10 grid gap-x-8 gap-y-6 border-y py-6 sm:grid-cols-2 lg:grid-cols-4">
             {meta.map((item) => (
               <div key={item.label}>
-                <dt className="text-muted font-mono text-xs tracking-[0.14em] uppercase">
-                  {item.label}
-                </dt>
+                <dt className="text-muted text-sm font-medium">{item.label}</dt>
                 <dd className="mt-2 text-[0.95rem] leading-snug">{item.value}</dd>
               </div>
             ))}

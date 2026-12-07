@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { revealDelay } from "./reveal";
 
 type SectionHeaderProps = {
-  eyebrow: string;
+  eyebrow?: string;
   title: ReactNode;
   description?: ReactNode;
   id?: string;
@@ -18,10 +18,10 @@ export function SectionHeader({
 }: SectionHeaderProps) {
   return (
     <header className={`max-w-3xl ${className}`}>
-      <p className="eyebrow reveal">{eyebrow}</p>
+      {eyebrow && <p className="eyebrow reveal mb-3">{eyebrow}</p>}
       <h2
         id={id}
-        className="reveal mt-4 text-[clamp(1.9rem,4.4vw,3.25rem)] leading-[1.05] font-semibold tracking-[-0.035em] text-balance"
+        className="reveal text-[clamp(1.9rem,4.4vw,3.25rem)] leading-[1.05] font-semibold tracking-[-0.035em] text-balance"
         style={revealDelay(80)}
       >
         {title}

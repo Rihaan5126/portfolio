@@ -31,6 +31,8 @@ export function Navbar() {
     <header className="bg-background/70 fixed inset-x-0 top-0 z-50 border-b backdrop-blur-xl">
       <nav
         aria-label="Primary"
+        data-build="nav"
+        data-label="<nav>"
         className="mx-auto flex h-16 w-full max-w-[1280px] items-center justify-between gap-4 px-5 sm:px-8 lg:px-10"
       >
         <Link
@@ -59,7 +61,7 @@ export function Navbar() {
                   {link.label}
                   <span
                     aria-hidden="true"
-                    className={`absolute inset-x-3.5 -bottom-0.5 h-px bg-[linear-gradient(90deg,var(--brand-from),var(--brand-to))] transition-opacity duration-300 ${
+                    className={`absolute inset-x-3.5 -bottom-0.5 h-px bg-[var(--foreground)] transition-opacity duration-300 ${
                       isActive ? "opacity-100" : "opacity-0"
                     }`}
                   />

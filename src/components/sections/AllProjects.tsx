@@ -37,9 +37,8 @@ export function AllProjects() {
       <div className="mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-10">
         <SectionHeader
           id="projects-title"
-          eyebrow="ALL PROJECTS"
-          title="More things I've built."
-          description="Smaller in scope, same standards. Each one has its own case study with what I built, how it works and where it falls short."
+          title="Other projects"
+          description="Smaller builds, each with a case study on how it works and where it falls short."
         />
         <div className="reveal mt-10 min-h-[44rem] lg:min-h-[40rem]">
           <ProjectExplorer cards={cards} />

@@ -30,8 +30,8 @@ export function Monogram({
           y2="29"
           gradientUnits="userSpaceOnUse"
         >
-          <stop offset="0" stopColor="var(--brand-from)" />
-          <stop offset="1" stopColor="var(--brand-to)" />
+          <stop offset="0" stopColor="var(--foreground)" />
+          <stop offset="1" stopColor="var(--foreground)" />
         </linearGradient>
       </defs>
       <rect

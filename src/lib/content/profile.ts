@@ -7,19 +7,17 @@ export const profile: Profile = {
   email: "hashmanirihaan@gmail.com",
   description:
     "Computer Engineering student at the University of Birmingham building autonomous exploration systems, machine-learning research tools, custom 3D worlds and Rust game engines.",
-  heroEyebrow: "RIHAAN · SOFTWARE / SYSTEMS / AI",
-  heroLead: "I build systems that",
-  heroWords: ["think,", "render,", "and explore."],
+  heroKicker: "Computer Engineering, University of Birmingham",
+  heroTitle: "Hi, I'm Rihaan.",
   heroIntro:
-    "I'm a Computer Engineering student at the University of Birmingham, building everything from autonomous underwater exploration and machine-learning research to custom game engines in Rust.",
-  aboutHeading: "Curious enough to start. Stubborn enough to finish.",
+    "I'm working on an underwater autonomy simulator, a voxel engine in Rust, and machine-learning tools that check whether a result holds up before I believe it.",
   aboutBody: [
-    "I like projects that force me to learn a new field properly, not just get something on screen. Sometimes that means making a Rust renderer behave; sometimes it's checking whether an ML result survives a held-out test.",
-    "I enjoy the engineering and the presentation: getting complex systems to work, then making them understandable to someone else. That usually means benchmarking honestly, writing down the limitations, and building an interface people actually want to use.",
+    "I pick projects in fields I don't know yet and build them until they run and can be measured. Strata meant learning wgpu and spreading chunk generation across CPU cores. AETHER meant learning all the ways a trading backtest can mislead you. ABYSS meant planning survey missions over real seafloor data, with two teammates, in 24 hours.",
+    "I care about the interface as much as the code underneath: Mission Control for ABYSS and the dashboards in AETHER and RIGtracker are how other people understand the work. Each case study lists what the project can't do yet next to what it can.",
   ],
-  contactHeading: "Have something ambitious in mind?",
+  contactHeading: "Get in touch",
   contactBody:
-    "I'm always interested in thoughtful engineering conversations, collaborations, research and software opportunities. Feel free to reach out.",
+    "If you're working on robotics, ML or systems software and want to talk, email me or use the form.",
 };
 
 export const socialLinks: SocialLink[] = [
@@ -41,41 +39,6 @@ export const navLinks: NavLink[] = [
   { label: "Contact", href: "#contact" },
 ];
 
-export const heroDomains: string[] = ["AI & ML", "Systems", "Robotics", "Graphics"];
-
-export const howIWork: { title: string; body: string }[] = [
-  {
-    title: "Learn the field properly",
-    body: "Take on the unfamiliar problem, read the primary sources, and build the thing rather than a demo of the thing.",
-  },
-  {
-    title: "Test the assumption",
-    body: "Held-out evaluations, leakage checks, benchmarks with the hardware written down. If a result doesn't survive, say so.",
-  },
-  {
-    title: "Ship the whole product",
-    body: "Engine or model, API, interface, docs and limitations. A system is only useful if someone else can run it and understand it.",
-  },
-];
-
-export const themes: { word: string; blurb: string; slugs: string[] }[] = [
-  {
-    word: "Learn",
-    blurb: "Models that earn their results",
-    slugs: ["aether", "recallai"],
-  },
-  {
-    word: "Explore",
-    blurb: "Systems that move through space",
-    slugs: ["abyss", "campus-map"],
-  },
-  {
-    word: "Build",
-    blurb: "Engines and products, end to end",
-    slugs: ["strata", "rigtracker"],
-  },
-];
-
 export const nowItems: NowItem[] = [
   {
     title: "Hardware-agnostic underwater autonomy",
@@ -83,10 +46,10 @@ export const nowItems: NowItem[] = [
   },
   {
     title: "Evaluation-driven ML",
-    body: "Getting better at asking whether a result is real: leakage, selection bias, honest baselines.",
+    body: "Checking whether a result is real before trusting it: leakage, selection bias, fair baselines.",
   },
   {
     title: "Systems performance",
-    body: "Profiling, parallel workloads and GPU rendering, the kind of work Strata keeps pulling me into.",
+    body: "Profiling, parallel workloads and GPU rendering, mostly inside Strata.",
   },
 ];

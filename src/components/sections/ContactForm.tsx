@@ -107,7 +107,7 @@ export function ContactForm({ fallbackEmail }: { fallbackEmail: string }) {
         role="status"
         className="flex min-h-[22rem] flex-col items-start justify-center gap-5 p-2 sm:p-4"
       >
-        <span className="text-brand-ink inline-flex h-12 w-12 items-center justify-center rounded-full bg-[linear-gradient(135deg,var(--brand-from),var(--brand-to))]">
+        <span className="text-brand-ink bg-cyan inline-flex h-12 w-12 items-center justify-center rounded-full">
           <CheckIcon size={24} />
         </span>
         <h3 className="text-2xl font-semibold tracking-[-0.03em]">Message sent.</h3>

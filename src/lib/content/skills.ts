@@ -7,7 +7,7 @@ export const skillGroups: SkillGroup[] = [
   {
     id: "ai-ml",
     title: "AI, ML & computer vision",
-    blurb: "Training, evaluating and stress-testing models, with honest baselines.",
+    blurb: "Training, evaluating and stress-testing models, against fair baselines.",
     emphasis: true,
     skills: [
       { name: "PyTorch" },

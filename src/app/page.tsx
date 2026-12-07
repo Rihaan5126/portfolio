@@ -6,7 +6,6 @@ import { AllProjects } from "@/components/sections/AllProjects";
 import { About } from "@/components/sections/About";
 import { Toolkit } from "@/components/sections/Toolkit";
 import { Experience } from "@/components/sections/Experience";
-import { Now } from "@/components/sections/Now";
 import { Contact } from "@/components/sections/Contact";
 
 const personJsonLd = {
@@ -40,7 +39,6 @@ export default function Home() {
       <About />
       <Toolkit />
       <Experience />
-      <Now />
       <Contact />
     </>
   );

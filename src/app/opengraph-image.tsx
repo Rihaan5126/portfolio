@@ -18,19 +18,10 @@ export default function OpengraphImage() {
         color: "#edf4ff",
         fontFamily: "sans-serif",
         backgroundColor: "#070b16",
-        backgroundImage:
-          "radial-gradient(circle at 85% 0%, rgba(57,124,255,0.55), rgba(7,11,22,0) 55%), radial-gradient(circle at 0% 100%, rgba(133,120,255,0.35), rgba(7,11,22,0) 50%), radial-gradient(circle at 20% 15%, rgba(84,217,255,0.18), rgba(7,11,22,0) 45%)",
       }}
     >
-      <div
-        style={{
-          display: "flex",
-          fontSize: 24,
-          letterSpacing: 6,
-          color: "#54d9ff",
-        }}
-      >
-        {profile.heroEyebrow}
+      <div style={{ display: "flex", fontSize: 28, color: "#a6b5cc" }}>
+        {profile.heroKicker}
       </div>
 
       <div
@@ -42,22 +33,12 @@ export default function OpengraphImage() {
         }}
       >
         <div style={{ display: "flex", fontWeight: 700, letterSpacing: -3 }}>
-          {profile.heroLead}
-        </div>
-        <div
-          style={{
-            display: "flex",
-            fontWeight: 700,
-            letterSpacing: -3,
-            color: "#54d9ff",
-          }}
-        >
-          {profile.heroWords.join(" ")}
+          {profile.heroTitle}
         </div>
       </div>
 
-      <div style={{ display: "flex", fontSize: 28, color: "#a6b5cc" }}>
-        Computer Engineering, University of Birmingham
+      <div style={{ display: "flex", fontSize: 30, color: "#a6b5cc", lineHeight: 1.4 }}>
+        Underwater autonomy, a voxel engine in Rust, and ML tools.
       </div>
     </div>,
     { ...size },

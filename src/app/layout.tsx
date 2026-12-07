@@ -74,6 +74,23 @@ const themeInitScript = `
       root.classList.toggle("dark", theme === "dark");
       root.style.colorScheme = theme;
     } catch (e) {}
+    // First visit to the homepage: start with the hero as wireframes for the
+    // "agents building the page" intro (see BuildIntro). The timeout is a
+    // failsafe so the page can never stay hidden if the intro fails to load.
+    try {
+      var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (
+        location.pathname === "/" &&
+        !location.hash &&
+        !reduced &&
+        !sessionStorage.getItem("intro-seen")
+      ) {
+        root.classList.add("intro");
+        window.__introFailsafe = setTimeout(function () {
+          root.classList.remove("intro");
+        }, 9000);
+      }
+    } catch (e) {}
   })();
 `;
 

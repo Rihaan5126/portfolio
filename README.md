@@ -15,9 +15,9 @@ Live: [rihaanportfolio-blush.vercel.app](https://rihaanportfolio-blush.vercel.ap
 - ESLint (`eslint-config-next`) and Prettier (with the Tailwind class sorter)
 
 Server Components by default. The only client components are the ones that need the
-browser: navbar and theme toggle, the project category filter, the contact form, a
-cursor-glow wrapper and one shared `IntersectionObserver` for reveal-on-scroll. There is no
-animation library.
+browser: navbar and theme toggle, the project category filter, the contact form, the
+first-visit build intro and one shared `IntersectionObserver` for reveal-on-scroll. There is
+no animation library.
 
 ## Run it
 
@@ -100,6 +100,11 @@ Message contents and sender addresses are never logged.
 - Reveal animations are CSS transitions toggled by one observer. The hidden state only
   applies once JavaScript has run, so the page is fully readable without it, and
   `prefers-reduced-motion` disables all movement.
+- First visit to the homepage plays a short intro where three agent cursors build the hero
+  (`src/components/intro/BuildIntro.tsx`). Hero elements marked `data-build` start as dashed
+  wireframes. It runs once per browser session, is skipped with reduced motion, a deep link
+  or a page that opens scrolled down, and any scroll, key press or "Skip intro" ends it. A
+  timeout in the `<head>` script reveals the page if the intro never loads.
 - Images use `next/image` with fixed-ratio frames, so nothing shifts as they load.
 - Colour tokens are CSS variables defined once for each theme in `globals.css`.
 

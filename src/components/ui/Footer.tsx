@@ -9,13 +9,8 @@ export function Footer() {
       className="relative overflow-hidden border-t"
       style={{ background: "var(--footer)" }}
     >
-      <div className="hairline absolute inset-x-0 top-0" aria-hidden="true" />
       <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-48 opacity-70"
-        style={{
-          background:
-            "radial-gradient(60% 100% at 50% 0%, var(--aurora-a), transparent 72%)",
-        }}
+        className="absolute inset-x-0 top-0 h-px bg-[var(--border)]"
         aria-hidden="true"
       />
       <div className="relative mx-auto w-full max-w-[1280px] px-5 py-14 sm:px-8 lg:px-10">

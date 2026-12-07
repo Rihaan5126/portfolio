@@ -8,13 +8,11 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <section className="grain relative isolate flex min-h-[80svh] items-center overflow-hidden pt-24">
-      <div aria-hidden="true" className="aurora absolute inset-0 -z-10" />
-      <div aria-hidden="true" className="grid-lines absolute inset-0 -z-10" />
+    <section className="relative flex min-h-[80svh] items-center pt-24">
       <div className="mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-10">
         <p className="eyebrow">404</p>
         <h1 className="mt-5 max-w-3xl text-[clamp(2.5rem,7vw,5rem)] leading-[1] font-semibold tracking-[-0.045em] text-balance">
-          That page <span className="text-gradient">isn&rsquo;t on the map.</span>
+          That page isn&rsquo;t here.
         </h1>
         <p className="text-muted mt-6 max-w-xl text-lg leading-relaxed">
           The link may be old, or the project may have moved. The work is all still on the
