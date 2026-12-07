@@ -2,10 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { navLinks, profile } from "@/lib/data";
+import { navLinks } from "@/lib/data";
 import { useActiveSection } from "@/hooks/useActiveSection";
 import { CloseIcon, MenuIcon } from "@/components/ui/Icons";
-import { Monogram } from "./Monogram";
 import { ThemeToggle } from "./ThemeToggle";
 
 const sectionIds = navLinks.map((link) => link.href.slice(1));
@@ -35,18 +34,7 @@ export function Navbar() {
         data-label="<nav>"
         className="mx-auto flex h-16 w-full max-w-[1280px] items-center justify-between gap-4 px-5 sm:px-8 lg:px-10"
       >
-        <Link
-          href="/"
-          className="flex items-center gap-3"
-          aria-label={`${profile.name}, home`}
-        >
-          <Monogram size={34} />
-          <span className="text-[1.05rem] font-semibold tracking-tight">
-            {profile.name}
-          </span>
-        </Link>
-
-        <ul className="hidden items-center gap-1 lg:flex">
+        <ul className="-ml-3.5 hidden items-center gap-1 lg:flex">
           {navLinks.map((link) => {
             const isActive = activeId === link.href.slice(1);
             return (
@@ -71,7 +59,7 @@ export function Navbar() {
           })}
         </ul>
 
-        <div className="flex items-center gap-2.5">
+        <div className="ml-auto flex items-center gap-2.5">
           <Link href="/#contact" className="btn btn-primary btn-sm hidden sm:inline-flex">
             Let&rsquo;s talk
           </Link>
