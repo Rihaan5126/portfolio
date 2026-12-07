@@ -2,8 +2,8 @@ import type { Metric } from "@/lib/types";
 
 export function MetricCallout({ metric }: { metric: Metric }) {
   return (
-    <div className="bg-surface/70 flex h-full flex-col rounded-2xl border p-5 sm:p-6">
-      <p className="text-cyan text-[clamp(1.75rem,3.2vw,2.5rem)] leading-none font-semibold tracking-[-0.03em]">
+    <div className="flex h-full flex-col border-t pt-5">
+      <p className="text-signal font-display text-[clamp(2.2rem,4vw,3.1rem)] leading-none">
         {metric.value}
       </p>
       <p className="mt-3 text-base leading-snug font-medium">{metric.label}</p>

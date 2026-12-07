@@ -61,7 +61,7 @@ export function Navbar() {
                   {link.label}
                   <span
                     aria-hidden="true"
-                    className={`absolute inset-x-3.5 -bottom-0.5 h-px bg-[var(--foreground)] transition-opacity duration-300 ${
+                    className={`absolute inset-x-3.5 -bottom-0.5 h-0.5 rounded-full bg-[var(--signal)] transition-opacity duration-300 ${
                       isActive ? "opacity-100" : "opacity-0"
                     }`}
                   />

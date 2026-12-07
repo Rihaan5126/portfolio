@@ -3,16 +3,33 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { categoryLabels, getAdjacentProjects, getProject, projects } from "@/lib/data";
+import type { CaseStudySectionId } from "@/lib/types";
 import { CaseStudySection, Prose } from "@/components/project/CaseStudySection";
 import { FlowDiagram } from "@/components/project/FlowDiagram";
 import { ProjectActions } from "@/components/project/ProjectLinks";
 import { ProjectMedia } from "@/components/project/ProjectMedia";
 import { ProjectNav } from "@/components/project/ProjectNav";
-import { AlertIcon, ArrowLeft } from "@/components/ui/Icons";
+import { ArrowLeft } from "@/components/ui/Icons";
 import { MetricCallout } from "@/components/ui/MetricCallout";
 import { revealDelay } from "@/components/ui/reveal";
 
 export const dynamicParams = false;
+
+const defaultOrder: CaseStudySectionId[] = [
+  "story",
+  "how-it-works",
+  "engineering",
+  "results",
+  "gallery",
+];
+
+const sectionLabels: Record<CaseStudySectionId, string> = {
+  story: "The problem",
+  "how-it-works": "How it works",
+  engineering: "Engineering",
+  results: "Results",
+  gallery: "Screenshots",
+};
 
 export function generateStaticParams() {
   return projects.map((project) => ({ slug: project.slug }));
@@ -54,14 +71,9 @@ export default async function ProjectPage(props: PageProps<"/projects/[slug]">) 
   const { previous, next } = getAdjacentProjects(project.slug);
   const hasGallery = project.gallery.length > 0;
 
-  const sections = [
-    { id: "problem", label: "The problem" },
-    { id: "contribution", label: "My contribution" },
-    { id: "how-it-works", label: "How it works" },
-    { id: "engineering", label: "Engineering details" },
-    { id: "results", label: "Results & limitations" },
-    ...(hasGallery ? [{ id: "gallery", label: "Gallery" }] : []),
-  ];
+  const order = (project.caseStudyOrder ?? defaultOrder).filter(
+    (id) => id !== "gallery" || hasGallery,
+  );
 
   const meta = [
     { label: "Role", value: project.role },
@@ -85,7 +97,7 @@ export default async function ProjectPage(props: PageProps<"/projects/[slug]">) 
           <p className="eyebrow mt-10">
             {project.categories.map((category) => categoryLabels[category]).join(" / ")}
           </p>
-          <h1 className="mt-4 max-w-4xl text-[clamp(2.6rem,7vw,5.2rem)] leading-[0.98] font-semibold tracking-[-0.045em] text-balance">
+          <h1 className="mt-4 max-w-4xl text-[clamp(3.1rem,8vw,6.2rem)] leading-[0.95] text-balance">
             {project.title}
           </h1>
           {project.subtitle && (
@@ -110,7 +122,7 @@ export default async function ProjectPage(props: PageProps<"/projects/[slug]">) 
 
       <div className="mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-10">
         <figure className="reveal" style={revealDelay(0)}>
-          <div className="gradient-border rounded-[2rem]">
+          <div className="rounded-[2rem] border">
             <ProjectMedia
               media={project.cover}
               accent={project.accent}
@@ -128,135 +140,166 @@ export default async function ProjectPage(props: PageProps<"/projects/[slug]">) 
         </figure>
 
         <nav aria-label="On this page" className="mt-10">
-          <ul className="flex flex-wrap gap-2">
-            {sections.map((section) => (
-              <li key={section.id}>
+          <ul className="text-muted flex flex-wrap gap-x-5 gap-y-2 text-sm">
+            {order.map((id) => (
+              <li key={id}>
                 <a
-                  href={`#${section.id}`}
-                  className="pill hover:border-cyan hover:text-foreground px-3.5 py-1.5 text-[0.8rem] transition-colors"
+                  href={`#${id}`}
+                  className="hover:text-foreground underline decoration-[var(--border-strong)] underline-offset-4 transition-colors"
                 >
-                  {section.label}
+                  {sectionLabels[id]}
                 </a>
               </li>
             ))}
           </ul>
         </nav>
 
-        <div className="mt-16 space-y-20 sm:space-y-24">
-          <CaseStudySection id="problem" number={1} title="The problem">
-            <Prose paragraphs={project.problem} />
-          </CaseStudySection>
-
-          <CaseStudySection id="contribution" number={2} title="My contribution">
-            <Prose paragraphs={project.contribution} />
-            <ul className="mt-6 flex flex-wrap gap-1.5" aria-label="Technologies">
-              {project.tags.map((tag) => (
-                <li key={tag} className="pill">
-                  {tag}
-                </li>
-              ))}
-            </ul>
-          </CaseStudySection>
-
-          <CaseStudySection
-            id="how-it-works"
-            number={3}
-            title="How it works"
-            layout="wide"
-          >
-            <FlowDiagram steps={project.approach} label={`How ${project.title} works`} />
-          </CaseStudySection>
-
-          <CaseStudySection
-            id="engineering"
-            number={4}
-            title="Engineering details"
-            layout="wide"
-          >
-            <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-              {project.engineering.map((detail) => (
-                <li key={detail.title} className="bg-surface/60 rounded-2xl border p-6">
-                  <h3 className="font-semibold tracking-[-0.015em]">{detail.title}</h3>
-                  <p className="text-muted mt-2.5 text-[0.95rem] leading-relaxed">
-                    {detail.body}
-                  </p>
-                </li>
-              ))}
-            </ul>
-          </CaseStudySection>
-
-          <CaseStudySection id="results" number={5} title="Results & limitations">
-            <p className="max-w-[68ch] text-[1.0625rem] leading-[1.75]">
-              {project.resultsSummary}
-            </p>
-
-            {project.metrics.length > 0 && (
-              <ul className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-                {project.metrics.map((metric) => (
-                  <li key={metric.label}>
-                    <MetricCallout metric={metric} />
-                  </li>
-                ))}
-              </ul>
-            )}
-
-            <div className="mt-8 rounded-2xl border border-[var(--violet)]/40 bg-[color-mix(in_srgb,var(--violet)_7%,var(--surface))] p-5 sm:p-6">
-              <h3 className="flex items-center gap-2.5 text-base font-semibold">
-                <AlertIcon size={18} className="text-[var(--violet)]" />
-                Limitations and honest caveats
-              </h3>
-              <ul className="text-muted mt-4 space-y-3 text-[0.95rem] leading-relaxed">
-                {project.limitations.map((limitation) => (
-                  <li key={limitation} className="relative pl-5">
-                    <span
-                      aria-hidden="true"
-                      className="absolute top-[0.65em] left-0 h-px w-3 bg-[var(--violet)]"
-                    />
-                    {limitation}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </CaseStudySection>
-
-          {hasGallery && (
-            <CaseStudySection id="gallery" number={6} title="Gallery" layout="wide">
-              <ul className="grid gap-8 md:grid-cols-2">
-                {project.gallery.map((media) => (
-                  <li
-                    key={media.src}
-                    className={project.gallery.length === 1 ? "md:col-span-2" : ""}
+        <div className="mt-16 space-y-20 sm:space-y-28">
+          {order.map((id) => {
+            switch (id) {
+              case "story":
+                return (
+                  <section
+                    key={id}
+                    id="story"
+                    aria-label="The problem and what I built"
+                    className="grid scroll-mt-28 gap-12 lg:grid-cols-2 lg:gap-16"
                   >
-                    <figure>
-                      {media.fit === "contain" ? (
-                        <ProjectMedia
-                          media={media}
-                          accent={project.accent}
-                          sizes="(min-width: 768px) 600px, 94vw"
-                          frameClassName="aspect-[16/10]"
-                          className="rounded-2xl border"
-                        />
-                      ) : (
-                        <Image
-                          src={media.src}
-                          alt={media.alt}
-                          width={media.width}
-                          height={media.height}
-                          sizes="(min-width: 1280px) 600px, (min-width: 768px) 46vw, 94vw"
-                          className="h-auto w-full rounded-2xl border"
-                        />
-                      )}
-                      {media.caption && (
-                        <figcaption className="text-muted mt-3 max-w-[60ch] text-sm leading-relaxed">
-                          {media.caption}
-                        </figcaption>
-                      )}
-                    </figure>
-                  </li>
-                ))}
-              </ul>
-            </CaseStudySection>
-          )}
+                    <div>
+                      <h2 className="text-[clamp(1.9rem,3.4vw,2.6rem)] leading-[1.1]">
+                        The problem
+                      </h2>
+                      <div className="mt-6">
+                        <Prose paragraphs={project.problem} />
+                      </div>
+                    </div>
+                    <div>
+                      <h2 className="text-[clamp(1.9rem,3.4vw,2.6rem)] leading-[1.1]">
+                        What I built
+                      </h2>
+                      <div className="mt-6">
+                        <Prose paragraphs={project.contribution} />
+                      </div>
+                      <ul
+                        className="mt-6 flex flex-wrap gap-1.5"
+                        aria-label="Technologies"
+                      >
+                        {project.tags.map((tag) => (
+                          <li key={tag} className="pill">
+                            {tag}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </section>
+                );
+
+              case "how-it-works":
+                return (
+                  <CaseStudySection key={id} id={id} title="How it works" layout="wide">
+                    <FlowDiagram
+                      steps={project.approach}
+                      label={`How ${project.title} works`}
+                    />
+                  </CaseStudySection>
+                );
+
+              case "engineering":
+                return (
+                  <CaseStudySection key={id} id={id} title="Engineering details">
+                    <dl className="divide-y border-y">
+                      {project.engineering.map((detail) => (
+                        <div
+                          key={detail.title}
+                          className="grid gap-2 py-5 sm:grid-cols-[minmax(0,14rem)_1fr] sm:gap-8"
+                        >
+                          <dt className="font-medium tracking-[-0.01em]">
+                            {detail.title}
+                          </dt>
+                          <dd className="text-muted text-[0.975rem] leading-relaxed">
+                            {detail.body}
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </CaseStudySection>
+                );
+
+              case "results":
+                return (
+                  <CaseStudySection
+                    key={id}
+                    id={id}
+                    title={order[0] === "results" ? "The result" : "Results"}
+                  >
+                    {project.metrics.length > 0 && (
+                      <ul className="mb-8 grid gap-x-8 gap-y-8 sm:grid-cols-2 xl:grid-cols-3">
+                        {project.metrics.map((metric) => (
+                          <li key={metric.label}>
+                            <MetricCallout metric={metric} />
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+
+                    <p className="max-w-[68ch] text-[1.0625rem] leading-[1.75]">
+                      {project.resultsSummary}
+                    </p>
+
+                    <div className="mt-10 border-l-2 border-[var(--signal)] pl-5 sm:pl-6">
+                      <h3 className="text-base font-semibold">
+                        What it can&rsquo;t do yet
+                      </h3>
+                      <ul className="text-muted mt-3 space-y-2.5 text-[0.95rem] leading-relaxed">
+                        {project.limitations.map((limitation) => (
+                          <li key={limitation}>{limitation}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  </CaseStudySection>
+                );
+
+              case "gallery":
+                return (
+                  <CaseStudySection key={id} id={id} title="Screenshots" layout="wide">
+                    <ul className="grid gap-8 md:grid-cols-2">
+                      {project.gallery.map((media) => (
+                        <li
+                          key={media.src}
+                          className={project.gallery.length === 1 ? "md:col-span-2" : ""}
+                        >
+                          <figure>
+                            {media.fit === "contain" ? (
+                              <ProjectMedia
+                                media={media}
+                                accent={project.accent}
+                                sizes="(min-width: 768px) 600px, 94vw"
+                                frameClassName="aspect-[16/10]"
+                                className="rounded-2xl border"
+                              />
+                            ) : (
+                              <Image
+                                src={media.src}
+                                alt={media.alt}
+                                width={media.width}
+                                height={media.height}
+                                sizes="(min-width: 1280px) 600px, (min-width: 768px) 46vw, 94vw"
+                                className="h-auto w-full rounded-2xl border"
+                              />
+                            )}
+                            {media.caption && (
+                              <figcaption className="text-muted mt-3 max-w-[60ch] text-sm leading-relaxed">
+                                {media.caption}
+                              </figcaption>
+                            )}
+                          </figure>
+                        </li>
+                      ))}
+                    </ul>
+                  </CaseStudySection>
+                );
+            }
+          })}
         </div>
 
         <div className="mt-24 mb-24">

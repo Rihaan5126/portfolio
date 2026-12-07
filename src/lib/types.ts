@@ -94,7 +94,12 @@ export type Project = {
   accent: "blue" | "cyan" | "violet";
   /** A single headline number for the big feature cards. */
   keyMetric?: Metric;
+  /** Section order for this project's case study page. Lead with what is most interesting about it. */
+  caseStudyOrder?: CaseStudySectionId[];
 };
+
+export type CaseStudySectionId =
+  "story" | "how-it-works" | "engineering" | "results" | "gallery";
 
 export type Skill = {
   name: string;

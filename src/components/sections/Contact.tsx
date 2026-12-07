@@ -15,7 +15,7 @@ export function Contact() {
           <div className="lg:col-span-5">
             <h2
               id="contact-title"
-              className="reveal text-[clamp(2.1rem,5vw,3.6rem)] leading-[1.02] font-semibold tracking-[-0.04em] text-balance"
+              className="reveal text-[clamp(2.5rem,5.6vw,4.3rem)] leading-[1.02] text-balance"
               style={revealDelay(80)}
             >
               {profile.contactHeading}

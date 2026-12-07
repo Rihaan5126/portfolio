@@ -7,6 +7,7 @@ import type { Project } from "../types";
 export const projects: Project[] = [
   {
     slug: "abyss",
+    caseStudyOrder: ["story", "how-it-works", "results", "engineering", "gallery"],
     title: "ABYSS AI",
     subtitle: "Adaptive Biodiversity Exploration",
     tagline: "Intelligence for underwater exploration.",
@@ -137,6 +138,7 @@ export const projects: Project[] = [
   },
   {
     slug: "strata",
+    caseStudyOrder: ["story", "engineering", "results", "how-it-works", "gallery"],
     title: "Strata",
     subtitle: "A voxel engine in Rust",
     tagline: "A world built from blocks, rendered from scratch.",
@@ -271,6 +273,7 @@ export const projects: Project[] = [
   },
   {
     slug: "aether",
+    caseStudyOrder: ["results", "story", "how-it-works", "engineering", "gallery"],
     title: "AETHER",
     subtitle: "Evolutionary ML research platform",
     tagline: "Evolutionary trading agents, evaluated without shortcuts.",
@@ -513,6 +516,7 @@ export const projects: Project[] = [
   },
   {
     slug: "campus-map",
+    caseStudyOrder: ["story", "gallery", "how-it-works", "engineering", "results"],
     title: "3D Campus Digital Twin",
     subtitle: "University of Birmingham, Edgbaston",
     tagline: "A real campus reimagined in interactive 3D.",

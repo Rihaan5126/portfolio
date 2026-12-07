@@ -29,8 +29,8 @@ export function About() {
             >
               <h3 className="flex items-center gap-2.5 font-semibold tracking-tight">
                 <span aria-hidden="true" className="relative flex h-2 w-2">
-                  <span className="bg-cyan node-pulse absolute inline-flex h-full w-full rounded-full" />
-                  <span className="bg-cyan relative inline-flex h-2 w-2 rounded-full" />
+                  <span className="bg-signal node-pulse absolute inline-flex h-full w-full rounded-full" />
+                  <span className="bg-signal relative inline-flex h-2 w-2 rounded-full" />
                 </span>
                 What I&rsquo;m working on now
               </h3>

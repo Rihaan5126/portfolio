@@ -66,6 +66,9 @@ are all generated from it. Rules the file follows, and you should too:
 - Leave `demoHref` or `repoHref` out rather than pointing at something that does not exist.
   Use `demoNote` or `repoNote` (for example "Private repository") so the card says why.
 - Links must be `https://`. A build-time check rejects anything else.
+- Optionally set `caseStudyOrder` to lead the case study with what is most interesting about
+  the project (for example `["results", "story", ...]`). Projects without it use the default
+  order: story, how it works, engineering, results, screenshots.
 
 ## Contact form
 

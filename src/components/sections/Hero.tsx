@@ -28,12 +28,16 @@ export function Hero() {
             id="hero-title"
             data-build="title"
             data-label="<h1>"
-            className="mt-5 text-[clamp(2.8rem,7vw,5.25rem)] leading-[1] font-semibold tracking-[-0.045em]"
+            className="mt-5 text-[clamp(3.3rem,8.4vw,6.4rem)] leading-[0.95]"
           >
             <span className="sr-only">{profile.heroTitle}</span>
             <span aria-hidden="true">
               {Array.from(profile.heroTitle).map((char, index) => (
-                <span key={index} data-ch="">
+                <span
+                  key={index}
+                  data-ch=""
+                  className={char === "." ? "text-signal" : undefined}
+                >
                   {char}
                 </span>
               ))}

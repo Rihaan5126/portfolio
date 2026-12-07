@@ -11,15 +11,20 @@
   --background: #f3f6fc;
   --surface: #ffffff;
   --surface-raised: #e9effa;
-  --foreground: #0a1226;
-  --muted: #455672;
+  --foreground: #060c1c;
+  --muted: #3d4d68;
   --border: rgb(10 18 38 / 0.12);
   --border-strong: rgb(10 18 38 / 0.24);
 
   --accent: #1f5ae6;
   --cyan: #00769e;
   --violet: #5748d9;
-  --ring: #1f5ae6;
+  --ring: #d4400a;
+
+  /* Signal: one warm colour that cuts through the blues. Used sparingly,
+     for the main action, key numbers and "you are here" states. */
+  --signal: #d4400a;
+  --signal-ink: #ffffff;
 
   --brand-from: #2155e0;
   --brand-to: #0b78a8;
@@ -35,15 +40,18 @@
   --background: #070b16;
   --surface: #0b1222;
   --surface-raised: #10182a;
-  --foreground: #edf4ff;
-  --muted: #a6b5cc;
+  --foreground: #f4f8ff;
+  --muted: #b0bdd2;
   --border: rgb(166 189 235 / 0.14);
   --border-strong: rgb(166 189 235 / 0.28);
 
   --accent: #7ab0ff;
   --cyan: #54d9ff;
   --violet: #9a8fff;
-  --ring: #54d9ff;
+  --ring: #ff6b35;
+
+  --signal: #ff6b35;
+  --signal-ink: #160600;
 
   --brand-from: #397cff;
   --brand-to: #54d9ff;
@@ -66,9 +74,12 @@
   --color-accent: var(--accent);
   --color-cyan: var(--cyan);
   --color-violet: var(--violet);
+  --color-signal: var(--signal);
+  --color-signal-ink: var(--signal-ink);
   --color-brand-ink: var(--brand-ink);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-instrument-serif);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -100,8 +111,8 @@
   }
 
   ::selection {
-    background: var(--cyan);
-    color: var(--brand-ink);
+    background: var(--signal);
+    color: var(--signal-ink);
   }
 
   :where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
@@ -143,7 +154,7 @@
     font-size: 0.9rem;
     line-height: 1.5;
     font-weight: 500;
-    color: var(--muted);
+    color: var(--accent);
   }
 
   /* Reveal on scroll. Content stays visible without JS: the hidden state only
@@ -217,13 +228,13 @@
   }
 
   .btn-primary {
-    background-color: var(--foreground);
-    color: var(--background);
+    background-color: var(--signal);
+    color: var(--signal-ink);
   }
 
   .btn-primary:hover {
     transform: translate3d(0, -1px, 0);
-    background-color: color-mix(in srgb, var(--foreground) 86%, var(--cyan));
+    background-color: color-mix(in srgb, var(--signal) 85%, var(--foreground));
   }
 
   .btn-secondary {
@@ -274,6 +285,16 @@
   .media-zoom-trigger:focus-within .media-zoom img {
     transform: scale(1.035);
   }
+}
+
+/* Display type: a serif for big headings against the sans body copy.
+   Unlayered on purpose, so it wins over the utility classes on each heading. */
+h1,
+h2,
+.font-display {
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.02em;
 }
 
 /* ------------------------------------------------------------------ */
@@ -364,7 +385,7 @@
   height: 0.9em;
   margin-left: 0.04em;
   vertical-align: -0.08em;
-  background: var(--cyan);
+  background: var(--signal);
   animation: caret-blink 0.9s steps(1) infinite;
 }
 

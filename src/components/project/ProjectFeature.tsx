@@ -43,7 +43,7 @@ export function ProjectFeature({ project, index }: ProjectFeatureProps) {
 
             <h3
               id={headingId}
-              className="mt-5 text-[clamp(2.1rem,3.8vw,3.1rem)] leading-[1] font-semibold tracking-[-0.04em]"
+              className="font-display mt-4 text-[clamp(2.4rem,4.2vw,3.5rem)] leading-[1]"
             >
               {project.title}
             </h3>
@@ -77,7 +77,7 @@ export function ProjectFeature({ project, index }: ProjectFeatureProps) {
           >
             {project.keyMetric && (
               <div className="flex items-center gap-4 border-l-2 border-[var(--border-strong)] pl-4">
-                <span className="text-cyan text-3xl leading-none font-semibold tracking-[-0.03em] whitespace-nowrap">
+                <span className="text-signal font-display text-[2.6rem] leading-none whitespace-nowrap">
                   {project.keyMetric.value}
                 </span>
                 <span className="text-muted text-sm leading-snug">

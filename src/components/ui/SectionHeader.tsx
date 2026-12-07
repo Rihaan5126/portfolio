@@ -21,7 +21,7 @@ export function SectionHeader({
       {eyebrow && <p className="eyebrow reveal mb-3">{eyebrow}</p>}
       <h2
         id={id}
-        className="reveal text-[clamp(1.9rem,4.4vw,3.25rem)] leading-[1.05] font-semibold tracking-[-0.035em] text-balance"
+        className="reveal text-[clamp(2.3rem,5vw,3.9rem)] leading-[1.05] text-balance"
         style={revealDelay(80)}
       >
         {title}
