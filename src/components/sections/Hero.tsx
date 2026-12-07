@@ -20,15 +20,11 @@ export function Hero() {
     >
       <div className="mx-auto grid w-full max-w-[1280px] gap-14 px-5 sm:px-8 lg:grid-cols-12 lg:gap-10 lg:px-10">
         <div className="lg:col-span-6 lg:pt-6">
-          <p className="eyebrow" data-build="kicker" data-label="<p>">
-            {profile.heroKicker}
-          </p>
-
           <h1
             id="hero-title"
             data-build="title"
             data-label="<h1>"
-            className="mt-5 text-[clamp(3.3rem,8.4vw,6.4rem)] leading-[0.95]"
+            className="text-[clamp(3.3rem,8.4vw,6.4rem)] leading-[0.95]"
           >
             <span className="sr-only">{profile.heroTitle}</span>
             <span aria-hidden="true">

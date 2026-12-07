@@ -174,10 +174,6 @@ export function BuildIntro() {
     };
 
     const copyAgent = async () => {
-      const kicker = q("[data-build='kicker']");
-      const k = rect(kicker);
-      await move("copy", k.left + 10, k.top + k.height * 0.6);
-      build(kicker);
       log("copy", "writing <h1>");
 
       const title = q("[data-build='title']");
