@@ -77,7 +77,7 @@ export function ProjectFeature({ project, index }: ProjectFeatureProps) {
           >
             {project.keyMetric && (
               <div className="flex items-center gap-4 border-l-2 border-[var(--border-strong)] pl-4">
-                <span className="text-signal font-display text-[2.6rem] leading-none whitespace-nowrap">
+                <span className="text-signal-text font-display text-[2.6rem] leading-none whitespace-nowrap">
                   {project.keyMetric.value}
                 </span>
                 <span className="text-muted text-sm leading-snug">

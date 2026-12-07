@@ -5,12 +5,9 @@ import { SocialLinks } from "./SocialLinks";
 
 export function Footer() {
   return (
-    <footer
-      className="relative overflow-hidden border-t"
-      style={{ background: "var(--footer)" }}
-    >
+    <footer className="ocean ocean-deep relative overflow-hidden">
       <div
-        className="absolute inset-x-0 top-0 h-px bg-[var(--border)]"
+        className="absolute inset-x-5 top-0 h-px bg-[var(--border)] sm:inset-x-8 lg:inset-x-10"
         aria-hidden="true"
       />
       <div className="relative mx-auto w-full max-w-[1280px] px-5 py-14 sm:px-8 lg:px-10">
@@ -21,8 +18,7 @@ export function Footer() {
               <span className="text-lg font-semibold tracking-tight">{profile.name}</span>
             </div>
             <p className="text-muted mt-4 max-w-sm text-sm leading-relaxed">
-              Computer Engineering student building systems that think, render and
-              explore. Based in {profile.location}.
+              Software across AI, robotics and graphics. Based in {profile.location}.
             </p>
             <SocialLinks className="mt-6" />
           </div>

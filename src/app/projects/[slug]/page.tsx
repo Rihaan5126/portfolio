@@ -246,7 +246,7 @@ export default async function ProjectPage(props: PageProps<"/projects/[slug]">) 
                       {project.resultsSummary}
                     </p>
 
-                    <div className="mt-10 border-l-2 border-[var(--signal)] pl-5 sm:pl-6">
+                    <div className="mt-10 border-l-2 border-[var(--accent)] pl-5 sm:pl-6">
                       <h3 className="text-base font-semibold">
                         What it can&rsquo;t do yet
                       </h3>

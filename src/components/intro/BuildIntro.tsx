@@ -16,9 +16,9 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 type AgentName = "layout" | "copy" | "assets";
 
 const AGENTS: Record<AgentName, { color: string; start: [number, number] }> = {
-  layout: { color: "#54d9ff", start: [1.05, 0.05] },
-  copy: { color: "#ffb86b", start: [-0.05, 0.55] },
-  assets: { color: "#b9a6ff", start: [1.05, 0.95] },
+  layout: { color: "#0fb5ad", start: [1.05, 0.05] },
+  copy: { color: "#e8a33a", start: [-0.05, 0.55] },
+  assets: { color: "#3fae6a", start: [1.05, 0.95] },
 };
 
 type LogLine = { id: number; agent: AgentName | "system"; text: string };
@@ -321,16 +321,24 @@ export function BuildIntro() {
             className="agent-cursor"
             style={{ opacity: done ? 0 : 1, transition: "opacity 0.4s ease" }}
           >
-            <svg width="18" height="20" viewBox="0 0 18 20" fill="none">
+            <svg width="26" height="28" viewBox="0 0 22 24" fill="none">
               <path
-                d="M1.5 1.5 16 9.2l-6.4 1.7-3.1 6.6L1.5 1.5Z"
+                d="M3.5 2.5v17.2l4.6-4.4 3 6.8 3.3-1.4-2.9-6.7h6.4L3.5 2.5Z"
                 fill={AGENTS[agent].color}
-                stroke="#04101f"
-                strokeWidth="1.3"
+                stroke="var(--foreground)"
+                strokeWidth="1.5"
                 strokeLinejoin="round"
               />
             </svg>
-            <span style={{ background: AGENTS[agent].color }}>{agent}</span>
+            <span style={{ background: AGENTS[agent].color }}>
+              <svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true">
+                <path
+                  d="M6 0c.4 2.9 1.9 4.6 5 5-3.1.4-4.6 2.1-5 7-.4-4.9-1.9-6.6-5-7 3.1-.4 4.6-2.1 5-5Z"
+                  fill="currentColor"
+                />
+              </svg>
+              {agent}
+            </span>
           </div>
         ))}
       </div>

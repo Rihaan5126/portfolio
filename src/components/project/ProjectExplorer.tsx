@@ -34,7 +34,7 @@ export function ProjectExplorer({ cards }: { cards: ProjectCardData[] }) {
 
   const summary =
     filter === "all"
-      ? `Showing ${visible.length} more projects. The flagship work is above.`
+      ? `Showing ${visible.length} more projects.`
       : `Showing ${visible.length} ${visible.length === 1 ? "project" : "projects"} in ${categoryLabels[filter]}, including flagship work.`;
 
   return (

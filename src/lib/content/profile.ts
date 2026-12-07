@@ -10,7 +10,7 @@ export const profile: Profile = {
   heroKicker: "Computer Engineering, University of Birmingham",
   heroTitle: "Hi, I'm Rihaan.",
   heroIntro:
-    "I'm working on an underwater autonomy simulator, a voxel engine in Rust, and machine-learning tools that check whether a result holds up before I believe it.",
+    "I build software across AI, robotics and graphics: simulators, game engines and machine-learning tools.",
   aboutBody: [
     "I pick projects in fields I don't know yet and build them until they run and can be measured. Strata meant learning wgpu and spreading chunk generation across CPU cores. AETHER meant learning all the ways a trading backtest can mislead you. ABYSS meant planning survey missions over real seafloor data, with two teammates, in 24 hours.",
     "I care about the interface as much as the code underneath: Mission Control for ABYSS and the dashboards in AETHER and RIGtracker are how other people understand the work. Each case study lists what the project can't do yet next to what it can.",

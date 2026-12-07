@@ -3,64 +3,72 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* ------------------------------------------------------------------ */
-/* Design tokens: "Midnight Lab". Light is a proper alternate palette,  */
-/* not an inversion. Dark is the default (see the theme script).        */
+/* Design tokens: "Beach". Light (the default) is a sunny day: sand,    */
+/* deep-ocean ink, an ocean-blue signal, palm green and turquoise.      */
+/* Dark is the same beach at night: deep water, sand-white text and a   */
+/* glowing turquoise signal. Every text colour clears WCAG AA (4.5:1)   */
+/* on both the background and the surface.                              */
 /* ------------------------------------------------------------------ */
 
 :root {
-  --background: #f3f6fc;
-  --surface: #ffffff;
-  --surface-raised: #e9effa;
-  --foreground: #060c1c;
-  --muted: #3d4d68;
-  --border: rgb(10 18 38 / 0.12);
-  --border-strong: rgb(10 18 38 / 0.24);
+  --background: #f7efdf; /* dry sand */
+  --surface: #fffdf8; /* shell white */
+  --surface-raised: #efe4cc; /* wet sand */
+  --foreground: #052936; /* deep ocean ink */
+  --muted: #3d5960;
+  --border: rgb(5 41 54 / 0.16);
+  --border-strong: rgb(5 41 54 / 0.3);
 
-  --accent: #1f5ae6;
-  --cyan: #00769e;
-  --violet: #5748d9;
-  --ring: #d4400a;
+  --accent: #1d6b3f; /* palm */
+  --cyan: #00727c; /* turquoise */
+  --violet: #0b5f73; /* lagoon */
+  --ring: #0059c9;
 
-  /* Signal: one warm colour that cuts through the blues. Used sparingly,
-     for the main action, key numbers and "you are here" states. */
-  --signal: #d4400a;
-  --signal-ink: #ffffff;
+  /* Signal: the colours that cut through. --signal fills the main action
+     (turquoise water against sand, with a darker edge); --signal-text is
+     for signal-coloured text and marks, which need contrast on sand. */
+  --signal: #12c4bd; /* turquoise shallows */
+  --signal-ink: #052936;
+  --signal-edge: #0a9a94;
+  --signal-text: #0059c9; /* open ocean */
 
-  --brand-from: #2155e0;
-  --brand-to: #0b78a8;
+  --brand-from: #0059c9;
+  --brand-to: #00a6a6;
   --brand-ink: #ffffff;
 
-  --grid: rgb(10 18 38 / 0.06);
-  --contour: rgb(31 90 230 / 0.2);
-  --shadow: 0 1px 2px rgb(10 18 38 / 0.06), 0 12px 32px -12px rgb(10 18 38 / 0.18);
-  --footer: #e4ebf8;
+  --grid: rgb(5 41 54 / 0.06);
+  --contour: rgb(0 114 124 / 0.2);
+  --shadow: 0 1px 2px rgb(60 40 10 / 0.06), 0 14px 34px -14px rgb(60 40 10 / 0.22);
+  --footer: #efe3c8;
 }
 
 .dark {
-  --background: #070b16;
-  --surface: #0b1222;
-  --surface-raised: #10182a;
-  --foreground: #f4f8ff;
-  --muted: #b0bdd2;
-  --border: rgb(166 189 235 / 0.14);
-  --border-strong: rgb(166 189 235 / 0.28);
+  --background: #031c26; /* deep water */
+  --surface: #062833;
+  --surface-raised: #0a3341;
+  --foreground: #fbf3e3; /* sand */
+  --muted: #b6c8c4; /* sea foam */
+  --border: rgb(251 243 227 / 0.13);
+  --border-strong: rgb(251 243 227 / 0.27);
 
-  --accent: #7ab0ff;
-  --cyan: #54d9ff;
-  --violet: #9a8fff;
-  --ring: #ff6b35;
+  --accent: #86e0a4; /* palm */
+  --cyan: #5cc2ff; /* sky on water */
+  --violet: #9fe6d4; /* sea glass */
+  --ring: #33e1d0;
 
-  --signal: #ff6b35;
-  --signal-ink: #160600;
+  --signal: #33e1d0; /* turquoise */
+  --signal-ink: #022027;
+  --signal-edge: #33e1d0;
+  --signal-text: #33e1d0;
 
-  --brand-from: #397cff;
-  --brand-to: #54d9ff;
-  --brand-ink: #04101f;
+  --brand-from: #33e1d0;
+  --brand-to: #5cc2ff;
+  --brand-ink: #022027;
 
-  --grid: rgb(166 189 235 / 0.07);
-  --contour: rgb(84 217 255 / 0.16);
-  --shadow: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 24px 48px -24px rgb(0 0 0 / 0.7);
-  --footer: #04070f;
+  --grid: rgb(251 243 227 / 0.06);
+  --contour: rgb(51 225 208 / 0.16);
+  --shadow: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 24px 48px -24px rgb(0 0 0 / 0.65);
+  --footer: #02141c;
 }
 
 @theme inline {
@@ -76,6 +84,7 @@
   --color-violet: var(--violet);
   --color-signal: var(--signal);
   --color-signal-ink: var(--signal-ink);
+  --color-signal-text: var(--signal-text);
   --color-brand-ink: var(--brand-ink);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
@@ -230,6 +239,7 @@
   .btn-primary {
     background-color: var(--signal);
     color: var(--signal-ink);
+    box-shadow: inset 0 0 0 1px var(--signal-edge);
   }
 
   .btn-primary:hover {
@@ -285,6 +295,37 @@
   .media-zoom-trigger:focus-within .media-zoom img {
     transform: scale(1.035);
   }
+}
+
+/* The ocean: the contact section and footer sit in one band of open
+   water at the bottom of the page, in both themes. It re-scopes the colour
+   tokens, so everything inside (form, buttons, links) adapts on its own. */
+.ocean {
+  --background: #00698f;
+  --surface: #004f78;
+  --surface-raised: #055a86;
+  --foreground: #fbf3e3;
+  --muted: #d9eef0;
+  --border: rgb(251 243 227 / 0.2);
+  --border-strong: rgb(251 243 227 / 0.36);
+  --accent: #a8f0c0;
+  --cyan: #8eefe7;
+  --violet: #c4f5ea;
+  --ring: #fbf3e3;
+  --signal: #2bd9cf;
+  --signal-ink: #052936;
+  --signal-edge: #2bd9cf;
+  --signal-text: #8eefe7;
+  --brand-ink: #052936;
+  background-color: var(--background);
+  /* Shallow at the shore, deeper further out. Text contrast only rises. */
+  background-image: linear-gradient(180deg, #00698f 0%, #005a82 100%);
+  color: var(--foreground);
+}
+
+.ocean-deep {
+  --background: #005a82;
+  background-image: none;
 }
 
 /* Display type: a serif for big headings against the sans body copy.
@@ -385,7 +426,7 @@ h2,
   height: 0.9em;
   margin-left: 0.04em;
   vertical-align: -0.08em;
-  background: var(--signal);
+  background: var(--signal-text);
   animation: caret-blink 0.9s steps(1) infinite;
 }
 
@@ -428,15 +469,24 @@ h2,
   will-change: transform;
 }
 
+.agent-cursor > svg {
+  filter: drop-shadow(0 2px 3px rgb(2 20 28 / 0.35));
+}
+
 .agent-cursor > span {
-  margin-top: 16px;
-  border-radius: 9999px;
-  padding: 0.2rem 0.55rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: 18px;
+  margin-left: -4px;
+  border-radius: 0.45rem 9999px 9999px 9999px;
+  padding: 0.22rem 0.6rem 0.22rem 0.45rem;
+  box-shadow: 0 2px 6px rgb(2 20 28 / 0.25);
   font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 0.7rem;
   font-weight: 500;
   line-height: 1.3;
-  color: #04101f;
+  color: #022027;
   white-space: nowrap;
 }
 

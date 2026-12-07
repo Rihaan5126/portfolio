@@ -16,7 +16,7 @@ export function Hero() {
   return (
     <section
       aria-labelledby="hero-title"
-      className="relative pt-32 pb-16 sm:pt-36 lg:pt-40 lg:pb-24"
+      className="relative pt-32 pb-4 sm:pt-36 lg:pt-40 lg:pb-6"
     >
       <div className="mx-auto grid w-full max-w-[1280px] gap-14 px-5 sm:px-8 lg:grid-cols-12 lg:gap-10 lg:px-10">
         <div className="lg:col-span-6 lg:pt-6">
@@ -32,7 +32,7 @@ export function Hero() {
                 <span
                   key={index}
                   data-ch=""
-                  className={char === "." ? "text-signal" : undefined}
+                  className={char === "." ? "text-signal-text" : undefined}
                 >
                   {char}
                 </span>
@@ -102,6 +102,7 @@ export function Hero() {
                   width={strata.cover.width}
                   height={strata.cover.height}
                   sizes="(min-width: 1024px) 340px, 55vw"
+                  loading="eager"
                   className="h-auto w-full"
                 />
                 <figcaption className="text-muted border-t px-4 py-2.5 text-xs">

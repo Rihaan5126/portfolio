@@ -98,7 +98,8 @@ Message contents and sender addresses are never logged.
 
 ## Design notes
 
-- Dark by default with a proper light palette. The theme is applied by a small script in
+- A beach palette: sand, ocean and palm in light mode (the default), deep water and turquoise
+  in dark mode. Every text colour clears WCAG AA in both. The theme is applied by a small script in
   `<head>` before first paint, so there is no flash, and it persists in `localStorage`.
 - Reveal animations are CSS transitions toggled by one observer. The hidden state only
   applies once JavaScript has run, so the page is fully readable without it, and

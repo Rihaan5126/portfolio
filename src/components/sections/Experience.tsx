@@ -41,7 +41,7 @@ export function Experience() {
                 >
                   <span
                     aria-hidden="true"
-                    className="absolute top-1.5 -left-[7px] h-3.5 w-3.5 rounded-full border-2 border-[var(--background)] bg-[var(--cyan)]"
+                    className="absolute top-1.5 -left-[7px] h-3.5 w-3.5 rounded-full border-2 border-[var(--background)] bg-[var(--accent)]"
                   />
                   <p className="text-muted flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
                     <span>{item.period}</span>

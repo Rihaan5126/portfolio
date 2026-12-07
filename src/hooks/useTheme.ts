@@ -22,7 +22,7 @@ function getSnapshot(): Theme {
 // Matches the default applied server-side in layout.tsx, so the first
 // client render (pre-hydration) agrees with the server-rendered HTML.
 function getServerSnapshot(): Theme {
-  return "dark";
+  return "light";
 }
 
 /**

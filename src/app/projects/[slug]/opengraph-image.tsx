@@ -32,14 +32,12 @@ export default async function ProjectOpengraphImage({
         flexDirection: "column",
         justifyContent: "space-between",
         padding: "72px 80px",
-        color: "#edf4ff",
+        color: "#052936",
         fontFamily: "sans-serif",
-        backgroundColor: "#070b16",
-        backgroundImage:
-          "radial-gradient(circle at 90% 0%, rgba(57,124,255,0.5), rgba(7,11,22,0) 55%), radial-gradient(circle at 0% 100%, rgba(84,217,255,0.25), rgba(7,11,22,0) 50%)",
+        backgroundColor: "#f7efdf",
       }}
     >
-      <div style={{ display: "flex", fontSize: 24, letterSpacing: 5, color: "#54d9ff" }}>
+      <div style={{ display: "flex", fontSize: 24, letterSpacing: 5, color: "#1d6b3f" }}>
         {eyebrow}
       </div>
 
@@ -60,7 +58,7 @@ export default async function ProjectOpengraphImage({
             display: "flex",
             marginTop: 28,
             fontSize: 40,
-            color: "#a6b5cc",
+            color: "#3d5960",
             maxWidth: 940,
           }}
         >
@@ -68,7 +66,7 @@ export default async function ProjectOpengraphImage({
         </div>
       </div>
 
-      <div style={{ display: "flex", fontSize: 26, color: "#a6b5cc" }}>
+      <div style={{ display: "flex", fontSize: 26, color: "#3d5960" }}>
         Rihaan · Case study
       </div>
     </div>,

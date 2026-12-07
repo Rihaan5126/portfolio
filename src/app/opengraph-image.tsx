@@ -15,12 +15,12 @@ export default function OpengraphImage() {
         flexDirection: "column",
         justifyContent: "space-between",
         padding: "72px 80px",
-        color: "#edf4ff",
+        color: "#052936",
         fontFamily: "sans-serif",
-        backgroundColor: "#070b16",
+        backgroundColor: "#f7efdf",
       }}
     >
-      <div style={{ display: "flex", fontSize: 28, color: "#a6b5cc" }}>
+      <div style={{ display: "flex", fontSize: 28, color: "#3d5960" }}>
         {profile.heroKicker}
       </div>
 
@@ -37,7 +37,7 @@ export default function OpengraphImage() {
         </div>
       </div>
 
-      <div style={{ display: "flex", fontSize: 30, color: "#a6b5cc", lineHeight: 1.4 }}>
+      <div style={{ display: "flex", fontSize: 30, color: "#3d5960", lineHeight: 1.4 }}>
         Underwater autonomy, a voxel engine in Rust, and ML tools.
       </div>
     </div>,

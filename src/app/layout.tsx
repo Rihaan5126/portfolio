@@ -62,8 +62,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#070b16" },
-    { media: "(prefers-color-scheme: light)", color: "#f3f6fc" },
+    { media: "(prefers-color-scheme: dark)", color: "#031c26" },
+    { media: "(prefers-color-scheme: light)", color: "#f7efdf" },
   ],
 };
 
@@ -76,7 +76,7 @@ const themeInitScript = `
     root.classList.add("js");
     try {
       var stored = localStorage.getItem("theme");
-      var theme = stored === "light" ? "light" : "dark";
+      var theme = stored === "dark" ? "dark" : "light";
       root.classList.toggle("dark", theme === "dark");
       root.style.colorScheme = theme;
     } catch (e) {}
@@ -104,7 +104,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} dark h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <head>
